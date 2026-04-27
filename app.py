@@ -10,10 +10,7 @@ langchain-google-genai \
 google-generativeai \
 langchain-text-splitters
 
-# ================================
 # Import Libraries
-# ================================
-
 import os
 import gradio as gr
 
@@ -26,9 +23,7 @@ from langchain_community.vectorstores import FAISS
 from langchain_google_genai import ChatGoogleGenerativeAI
 
 
-# ================================
-# Step 1: Upload PDF
-# ================================
+# Upload PDF
 
 print("Please upload your PDF file")
 
@@ -38,9 +33,8 @@ pdf_path = list(uploaded.keys())[0]
 print(f"Uploaded File: {pdf_path}")
 
 
-# ================================
-# Step 2: Read PDF Content
-# ================================
+
+# Read PDF Content
 
 reader = PdfReader(pdf_path)
 
@@ -55,9 +49,7 @@ print("PDF Loaded Successfully")
 print(raw_text[:2000])
 
 
-# ================================
-# Step 3: Split Text into Chunks
-# ================================
+# Split Text into Chunks
 
 text_splitter = RecursiveCharacterTextSplitter(
     chunk_size=1000,
@@ -69,9 +61,7 @@ documents = text_splitter.create_documents([raw_text])
 print(f"Total Chunks Created: {len(documents)}")
 
 
-# ================================
-# Step 4: Load Embedding Model
-# ================================
+# Load Embedding Model
 
 embeddings = HuggingFaceEmbeddings(
     model_name="sentence-transformers/all-MiniLM-L6-v2"
@@ -80,9 +70,8 @@ embeddings = HuggingFaceEmbeddings(
 print("Embeddings Model Loaded Successfully")
 
 
-# ================================
-# Step 5: Create FAISS Vector DB
-# ================================
+
+# Create FAISS Vector DB
 
 vectorstore = FAISS.from_documents(
     documents,
@@ -96,17 +85,12 @@ retriever = vectorstore.as_retriever(
 print("FAISS Vector DB Created Successfully")
 
 
-# ================================
-# Step 6: Set Gemini API Key
-# ================================
+# Set Gemini API Key
 
-# Replace with your own Gemini API Key
-os.environ["GOOGLE_API_KEY"] = "YOUR_GOOGLE_API_KEY"
+os.environ["GOOGLE_API_KEY"] = "AIzaSyDI6Ss_vlxZKlPf77BD3F76MkVr4yhEBlQ"
 
 
-# ================================
-# Step 7: Load Gemini Model
-# ================================
+# Load Gemini Model
 
 llm = ChatGoogleGenerativeAI(
     model="gemini-1.5-flash",
@@ -116,9 +100,8 @@ llm = ChatGoogleGenerativeAI(
 print("Gemini Connected Successfully")
 
 
-# ================================
-# Step 8: Ask Question Function
-# ================================
+
+#  Ask Question Function
 
 def ask_question(question):
     try:
@@ -157,9 +140,8 @@ Answer:
         return f"Error: {str(e)}"
 
 
-# ================================
-# Step 9: Gradio Chatbot UI
-# ================================
+
+# Gradio Chatbot UI
 
 def chatbot_interface(message, history):
     response = ask_question(message)
@@ -179,8 +161,6 @@ demo = gr.ChatInterface(
 )
 
 
-# ================================
-# Step 10: Launch App
-# ================================
+#  Launch App
 
 demo.launch(share=True)
